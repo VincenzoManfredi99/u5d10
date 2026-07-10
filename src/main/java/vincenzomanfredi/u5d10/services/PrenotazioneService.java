@@ -12,6 +12,7 @@ import vincenzomanfredi.u5d10.entities.Viaggio;
 import vincenzomanfredi.u5d10.exceptions.BadRequestException;
 import vincenzomanfredi.u5d10.exceptions.NotFoundException;
 import vincenzomanfredi.u5d10.payloads.PrenotazioneDTO;
+import vincenzomanfredi.u5d10.payloads.PrenotazioneUpdateDTO;
 import vincenzomanfredi.u5d10.repositories.PrenotazioneRepository;
 
 @Service
@@ -64,6 +65,15 @@ public class PrenotazioneService {
     // FIND BY ID
     public Prenotazione findById(long id) {
         return this.prenotazioneRepository.findById(id).orElseThrow(() -> new NotFoundException(id));
+    }
+
+    //PUT
+    public Prenotazione findByIdAndUpdate(long id, PrenotazioneUpdateDTO body) {
+        Prenotazione found = this.findById(id);
+
+        found.setDataRichiesta(body.data());
+        found.setNote(body.note());
+        return this.prenotazioneRepository.save(found);
     }
 
     // DELETE (Eliminazione)

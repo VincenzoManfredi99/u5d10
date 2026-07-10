@@ -11,6 +11,7 @@ import vincenzomanfredi.u5d10.entities.Viaggio;
 import vincenzomanfredi.u5d10.exceptions.BadRequestException;
 import vincenzomanfredi.u5d10.exceptions.NotFoundException;
 import vincenzomanfredi.u5d10.payloads.ViaggioDTO;
+import vincenzomanfredi.u5d10.payloads.ViaggioUpdateDTO;
 import vincenzomanfredi.u5d10.repositories.ViaggioRepository;
 
 @Service
@@ -54,7 +55,7 @@ public class ViaggioService {
     }
 
     // UPDATE
-    public Viaggio findByIdAndUpdate(long id, ViaggioDTO payload) {
+    public Viaggio findByIdAndUpdate(long id, ViaggioUpdateDTO payload) {
         Viaggio found = this.findById(id);
 
         StatoViaggio nuovoStato;
