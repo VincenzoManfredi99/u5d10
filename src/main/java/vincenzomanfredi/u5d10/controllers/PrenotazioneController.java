@@ -1,5 +1,6 @@
 package vincenzomanfredi.u5d10.controllers;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +13,7 @@ import vincenzomanfredi.u5d10.services.PrenotazioneService;
 @RequestMapping("/prenotazioni")
 public class PrenotazioneController {
 
+    @Autowired
     private PrenotazioneService prenotazioneService;
 
     //GET ALL
