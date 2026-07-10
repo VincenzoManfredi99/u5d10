@@ -9,7 +9,9 @@ import org.springframework.stereotype.Service;
 import vincenzomanfredi.u5d10.entities.Dipendente;
 import vincenzomanfredi.u5d10.exceptions.BadRequestException;
 import vincenzomanfredi.u5d10.exceptions.NotFoundException;
+import vincenzomanfredi.u5d10.payloads.DIpendenteUpdateDTO;
 import vincenzomanfredi.u5d10.payloads.DipendenteDTO;
+import vincenzomanfredi.u5d10.payloads.DipendenteResponseDTO;
 import vincenzomanfredi.u5d10.repositories.DipendenteRepository;
 
 @Service
@@ -28,7 +30,6 @@ public class DipendenteService {
         }
 
         Dipendente newDipendente = new Dipendente(payload.nome(), payload.cognome(), payload.username(), payload.email());
-
         Dipendente savedDipendente = this.dipendenteRepository.save(newDipendente);
         log.info("Dipendente con ID " + savedDipendente.getId() + " salvato");
         return savedDipendente;
@@ -49,7 +50,7 @@ public class DipendenteService {
     }
 
     // UPDATE
-    public Dipendente findByIdAndUpdate(long id, DipendenteDTO payload) {
+    public Dipendente findByIdAndUpdate(long id, DIpendenteUpdateDTO payload) {
         Dipendente found = this.findById(id);
 
         if (!found.getEmail().equals(payload.email())) {
@@ -62,9 +63,24 @@ public class DipendenteService {
         found.setUsername(payload.username());
         found.setEmail(payload.email());
 
-        Dipendente updatedDipendente = this.dipendenteRepository.save(found);
-        log.info("Dipendente con ID " + updatedDipendente.getId() + " aggiornato con successo");
-        return updatedDipendente;
+        return this.dipendenteRepository.save(found);
+    }
+
+    // // PATCH EMAIL
+    public DipendenteResponseDTO findAndUpdateEmail(long id, String nuovaEmail) {
+        Dipendente found = this.findById(id);
+
+        if (!found.getEmail().equals(nuovaEmail)) {
+            if (this.dipendenteRepository.existsByEmail(nuovaEmail)) {
+                throw new BadRequestException("L'indirizzo email " + nuovaEmail + " è già utilizzato!");
+            }
+        }
+
+        found.setEmail(nuovaEmail);
+        Dipendente updated = this.dipendenteRepository.save(found);
+
+        log.info("Email del dipendente ID " + updated.getId() + " aggiornata");
+        return new DipendenteResponseDTO(updated.getId());
     }
 
     // DELETE
